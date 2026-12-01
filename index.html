@@ -347,8 +347,8 @@
           <path d="M3 9V3h6m20 20v6h-6" opacity=".55"/>
         </svg>
       </template>
-      <a class="training-fallback" id="formacion-alternativa" href="data/formacion.json" hidden>Consultar el listado de formación en JSON</a>
-      <noscript><p class="training-message"><a href="data/formacion.json">Consultar el listado de formación en JSON</a></p></noscript>
+      <a class="training-fallback" id="formacion-alternativa" href="data/formacion.json" target="_blank" rel="noopener noreferrer" hidden>Consultar el listado de formación en JSON</a>
+      <noscript><p class="training-message"><a href="data/formacion.json" target="_blank" rel="noopener noreferrer">Consultar el listado de formación en JSON</a></p></noscript>
     </div>
   </section>
 
@@ -463,7 +463,11 @@
         <p class="eyebrow">Contacto profesional</p>
         <h2 id="contact-title">Hablemos de datos</h2>
       </div>
-      <div class="contact-links"><a class="button primary" href="https://github.com/JavierMoreno-code">Ver perfil de GitHub</a></div>
+      <div class="contact-links actions">
+        <a class="button primary" href="mailto:javiermorenodevcode@gmail.com">Enviar correo</a>
+        <a class="button" href="assets/CV_Javier_Moreno.pdf" target="_blank" rel="noopener noreferrer">Descargar CV</a>
+        <a class="button" href="https://github.com/JavierMoreno-code" target="_blank" rel="noopener noreferrer">Ver GitHub</a>
+      </div>
     </div>
   </section>
 </main>
@@ -526,6 +530,8 @@
     if (url) {
       const link = document.createElement('a');
       link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
       link.textContent = 'Ver certificado';
       link.setAttribute('aria-label', 'Ver certificado de ' + entry.titulo);
       item.append(link);
