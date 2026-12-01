@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11151a">
+  <meta name="description" content="Expediente técnico de Video Automation Engine, prototipo de automatización audiovisual de Javier Moreno.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Video Automation Engine · La Autopsia del Dato">
+  <meta property="og:description" content="Cómo se calcula, reproduce y verifica una composición audiovisual a partir de una línea temporal.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <title>Video Automation Engine | La Autopsia del Dato</title>
+  <style>
+    :root { color-scheme: dark; --graphite: #11151a; --white: #edf4f5; --muted: #bac9cf; --blue: #74beda; --line: #394650; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--graphite); color: var(--white); font: 1rem/1.65 system-ui, "Segoe UI", sans-serif; }
+    .wrap { width: min(58rem, calc(100% - 2rem)); margin-inline: auto; }
+    a { color: var(--blue); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    nav { padding-block: 20px; border-bottom: 1px solid var(--line); }
+    main { padding-block: clamp(30px, 7vw, 75px); }
+    header { padding-bottom: 24px; }
+    h1 { margin: 8px 0 12px; font-size: clamp(2.4rem, 6vw, 4.7rem); line-height: 1.03; letter-spacing: -.05em; }
+    h2 { margin: 0 0 10px; font-size: 1.45rem; line-height: 1.2; }
+    p { margin: 0; color: var(--muted); }
+    .label { color: var(--blue); font: .9375rem/1.5 "Cascadia Mono", Consolas, monospace; }
+    section { border-top: 1px solid var(--line); padding-block: 20px; }
+    ol { color: var(--muted); margin: 0; padding-left: 1.6rem; }
+    li + li { margin-top: 7px; }
+    strong { color: var(--white); }
+    footer { border-top: 1px solid var(--line); padding-block: 18px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <nav class="wrap" aria-label="Navegación del expediente"><a href="../index.html#proyectos">Volver a Expedientes abiertos</a></nav>
+  <main class="wrap">
+    <header>
+      <p class="label">Caso 003 · Prototipo funcional</p>
+      <h1>Video Automation Engine</h1>
+      <p>Motor experimental para reproducir y exportar composiciones verticales definidas por escenas, transiciones y subtítulos.</p>
+    </header>
+    <section aria-labelledby="contexto">
+      <h2 id="contexto">Contexto y objetivo</h2>
+      <p>En una composición audiovisual, saltar a un instante concreto debe producir el mismo estado que llegar a él por reproducción continua. El prototipo separa el cálculo de ese estado de la interfaz y del proceso de exportación.</p>
+    </section>
+    <section aria-labelledby="arquitectura">
+      <h2 id="arquitectura">Arquitectura</h2>
+      <ol>
+        <li><strong>Configuración JSON.</strong> Define escenas, duración y subtítulos.</li>
+        <li><strong>JavaScript y CSS.</strong> Calculan el estado visual de un instante y lo presentan como animación 2D. La demo permite reproducir, pausar y buscar en el tiempo.</li>
+        <li><strong>Python y HyperFrames.</strong> Coordinan la exportación local. FFprobe comprueba el archivo y FFmpeg verifica que la salida pueda decodificarse. Node.js ejecuta las pruebas de la lógica temporal.</li>
+        <li><strong>Ensamblador de WAV separado.</strong> Une archivos de voz existentes y calcula las marcas temporales a partir de las muestras de audio.</li>
+      </ol>
+    </section>
+    <section aria-labelledby="pruebas">
+      <h2 id="pruebas">Pruebas y resultado</h2>
+      <p>La documentación local recoge una demo neutral de dos escenas exportada a un MP4 vertical de cinco segundos, con subtítulos y sin audio. Incluye la verificación de la salida con FFprobe y FFmpeg, además de pruebas de la línea temporal y del ensamblador de WAV.</p>
+    </section>
+    <section aria-labelledby="limites">
+      <h2 id="limites">Límites y aprendizaje</h2>
+      <p>La narración aún está por integrar en la demo. Calcular cada fotograma desde el tiempo solicitado facilita la búsqueda y permite reutilizar la misma lógica en la reproducción y en la exportación.</p>
+    </section>
+  </main>
+  <footer class="wrap">Javier Moreno · La Autopsia del Dato</footer>
+</body>
+</html>

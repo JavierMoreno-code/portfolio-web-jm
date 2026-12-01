@@ -1,11 +1,20 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11151a">
-<meta name="description" content="Portfolio de JM, desarrollador de procesos de datos para reporting regulatorio bancario y autor de La Autopsia del Dato.">
-<title>JM — La Autopsia del Dato</title>
+<meta name="description" content="Javier Moreno. Desarrollo, integración y calidad de datos con SQL, Oracle y ODI para reporting regulatorio bancario. Proyectos personales de automatización e IA.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="La Autopsia del Dato">
+<meta property="og:title" content="Javier Moreno · SQL, Oracle y ODI">
+<meta property="og:description" content="Procesos de datos para reporting regulatorio bancario y proyectos personales de automatización e IA.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Javier Moreno · SQL, Oracle y ODI">
+<meta name="twitter:description" content="Portfolio profesional y proyectos de La Autopsia del Dato.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<title>Javier Moreno · SQL, Oracle y ODI | La Autopsia del Dato</title>
 <style>
   :root {
     color-scheme: dark;
@@ -24,6 +33,7 @@
   body { margin: 0; color: var(--white); background: var(--graphite); font: 1rem/1.65 system-ui, "Segoe UI", sans-serif; }
   a { color: inherit; text-decoration: none; }
   a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+  .button:focus-visible { outline-color: var(--blue); }
   h1, h2, h3, p, figure, dl, dd { margin: 0; }
   h1, h2, h3 { line-height: 1.07; letter-spacing: -.05em; }
   h2 { font-size: clamp(2.25rem, 4.6vw, 4.45rem); }
@@ -53,6 +63,7 @@
   .hero h1 { font-size: clamp(3.1rem, 5.5vw, 5.8rem); margin-block: 16px 22px; max-width: 10ch; }
   .hero h1 span { color: #a5d6e6; }
   .lead { color: var(--muted); max-width: 41ch; font-size: 1.09rem; }
+  .hero-personal { margin-top: 12px; }
   .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 25px; }
   .button { display: inline-flex; align-items: center; padding: 10px 16px; border: 1px solid #70838e; border-radius: 4px; font-weight: 700; transition: background .25s, box-shadow .25s; }
   .button.primary { color: #14232a; background: var(--white); border-color: var(--white); }
@@ -190,19 +201,27 @@
     .training-group--completado .training-card:nth-child(3n + 1):nth-last-child(2) + .training-card { grid-column: span 3; }
   }
   .training-message { color: var(--muted); }
+  .training-message a, .training-fallback { color: var(--blue); text-decoration: underline; }
 
   .files { color-scheme: light; background: var(--paper); color: var(--ink); }
   .section-intro { margin-block: 10px 31px; color: #40545e; }
-  .cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  .case { background: #f4f7f7; border: 1px solid #a5b5ba; box-shadow: 0 3px 0 #cad4d6; transition: box-shadow .25s, border-color .25s; }
-  .case:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
-  .case-copy { padding: clamp(19px, 3.3vw, 40px); align-self: center; }
-  .case-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; margin-bottom: 12px; }
-  .case-id { display: inline-block; padding: 3px 9px; background: #d6e2e5; border-left: 2px solid #4f7585; font: 650 .875rem/1.5 var(--mono); }
-  .status { color: #3e5964; font-size: .875rem; }
-  .case-copy p { margin-top: 10px; color: #3b515b; }
-  .case-copy .stack { color: #254958; font-weight: 650; font-size: .875rem; }
+  .cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); }
+  .case { display: grid; grid-template-rows: auto 1fr; min-width: 0; background: #f4f7f7; border: 1px solid #a5b5ba; box-shadow: 0 3px 0 #cad4d6; transition: box-shadow .25s, border-color .25s; }
+  .case--featured { grid-column: 1 / -1; grid-template: 1fr / minmax(0, 1fr) minmax(0, 1.12fr); border-top: 3px solid #527889; }
+  .case-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; padding: clamp(20px, 3.4vw, 44px); }
+  .case--featured .case-copy { justify-content: center; padding: clamp(22px, 4vw, 55px); }
+  .case-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .case-id { display: inline-block; padding: 4px 10px; background: #d6e2e5; border-left: 2px solid #4f7585; font: 650 .9375rem/1.5 var(--mono); }
+  .case-status { color: #3e5964; font-size: .9375rem; }
+  .case-copy h3 { font-size: clamp(1.65rem, 3vw, 2.5rem); line-height: 1.1; overflow-wrap: anywhere; }
+  .case--featured h3 { font-size: clamp(1.85rem, 4vw, 3.55rem); }
+  .case-description { max-width: 50ch; color: #3b515b; font-size: 1.0625rem; }
+  .case-tags { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: auto 0 0; list-style: none; }
+  .case-tags li { padding: 3px 10px; border: 1px solid #b5c5ca; background: #e7eef0; color: #254958; font-size: .9375rem; }
+  .case--featured .case-tags { margin-top: 2px; }
+  .case-copy a { padding-block: 4px; color: #254958; font-weight: 700; text-decoration: underline; text-underline-offset: .22em; }
   .case-art { min-height: 175px; display: grid; place-items: center; overflow: hidden; background: #202d33; }
+  .case--featured .case-art { background: radial-gradient(ellipse at 60% 48%, #334c56, #202d33 72%); }
   .case-art svg { display: block; width: min(100%, 520px); transition: filter .35s ease-out; }
   @media (hover: hover) and (pointer: fine) {
     .case:hover { border-color: #527889; box-shadow: 0 3px 0 #a8bcc3, 0 9px 24px #39556026; }
@@ -226,10 +245,13 @@
     .brand-name { display: none; }
   }
   @media (max-width: 680px) {
+    .header { position: static; }
+    section[id], main[id], #tecnologias { scroll-margin-top: 1rem; }
     .header-inner { padding-block: 9px; min-height: 64px; gap: 8px 13px; }
     .nav { gap: 1px 12px; }
     .nav a { font-size: .875rem; }
-    .hero-inner, .profile, .cases, .case:first-child, .lab { grid-template-columns: 1fr; }
+    .hero-inner, .profile, .cases, .lab { grid-template-columns: 1fr; }
+    .case--featured { grid-template: auto 1fr / minmax(0, 1fr); }
     .hero-inner { min-height: 0; padding-block-end: 12px; }
     .hero-copy { padding-block: 45px 20px; }
     .room { margin-inline: -12px; }
@@ -246,7 +268,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="#inicio" aria-label="JM, inicio"><span class="brand-mark" aria-hidden="true">JM</span><span class="brand-name">La Autopsia del Dato</span></a>
     <nav class="nav" aria-label="Navegación principal">
-      <a href="#sobre-mi">Sobre mí</a><a href="#tecnologias">Tecnologías</a><a href="#formacion">Formación</a><a href="#proyectos">Expedientes</a><a href="#laboratorio">Laboratorio</a><a href="#contacto">Contacto</a>
+      <a href="#sobre-mi">Sobre mí</a><a href="#tecnologias">Tecnologías</a><a href="#formacion">Formación</a><a href="#laboratorio">Laboratorio</a><a href="#proyectos">Expedientes</a><a href="#contacto">Contacto</a>
     </nav>
   </div>
 </header>
@@ -254,14 +276,18 @@
   <section class="hero" aria-labelledby="titulo">
     <div class="wrap hero-inner">
       <div class="hero-copy appear">
-        <p class="eyebrow">JM / La Autopsia del Dato</p>
+        <p class="eyebrow">Javier Moreno / La Autopsia del Dato</p>
         <h1 id="titulo">El dato, <span>bajo examen.</span></h1>
         <p class="lead">Desarrollo y mantengo procesos de datos para reporting regulatorio bancario con SQL, Oracle y Oracle Data Integrator (ODI).</p>
+        <p class="lead hero-personal">En mis proyectos personales exploro la automatización y la inteligencia artificial.</p>
         <div class="actions"><a class="button primary" href="#proyectos">Explorar expedientes</a><a class="button" href="#laboratorio">Ver laboratorio</a></div>
       </div>
 
       <figure class="room appear">
-        <img src="assets/dato-autopsia.png" width="1790" height="879" alt="Mascota con forma de informe y ojos en X, tumbada en una mesa de autopsias bajo un esc?ner de luz azul.">
+        <picture>
+          <source srcset="assets/dato-autopsia.webp" type="image/webp">
+          <img src="assets/dato-autopsia.png" width="1790" height="879" fetchpriority="high" alt="Datáver, un informe con ojos en X, tumbado en una mesa de análisis bajo un escáner de luz azul.">
+        </picture>
       </figure>
     </div>
   </section>
@@ -321,72 +347,8 @@
           <path d="M3 9V3h6m20 20v6h-6" opacity=".55"/>
         </svg>
       </template>
-      <noscript><p class="training-message">Activa JavaScript para consultar las fichas de formación.</p></noscript>
-    </div>
-  </section>
-
-  <section class="section files" id="proyectos" aria-labelledby="expedientes">
-    <div class="wrap">
-      <h2 id="expedientes" data-reveal>Expedientes abiertos</h2>
-      <p class="section-intro">Proyectos personales de calidad de datos, automatización y creación audiovisual.</p>
-      <div class="cases">
-        <article class="case" data-reveal>
-          <figure class="case-art" aria-hidden="true">
-            <svg viewBox="0 0 480 220">
-              <path d="M40 55h400v110H40Z" fill="none" stroke="#4a616a"/>
-              <g fill="#567783" stroke="#9cc6d0">
-                <path d="m238 44 128 48-122 50-128-48Z"/>
-                <path d="m238 63 128 48-122 50-128-48Z" fill="#334c56"/>
-                <path d="m238 84 128 48-122 50-128-48Z" fill="#273c44"/>
-              </g>
-              <g stroke="#82aab5" opacity=".7"><path d="m148 123 127 46m-95-59 127 46m-96-59 127 46m-190 2 122-49m-90 60 121-49m-89 60 121-49"/></g>
-              <path d="m239 108 33 12-31 13-33-12Z" fill="#b4dbe4"/>
-              <path d="M241 121v-42h56m-55 53v38h-49" fill="none" stroke="#e0f4f5" stroke-dasharray="3 4"/>
-            </svg>
-          </figure>
-          <div class="case-copy">
-            <div class="case-head"><span class="case-id">Caso 001</span><span class="status">En desarrollo</span></div>
-            <h3>SQL Data Toolkit</h3>
-            <p>Propuesta de utilidades SQL para detectar duplicados, revisar valores nulos y conciliar datos en Oracle.</p>
-            <p class="stack">SQL · Oracle</p>
-          </div>
-        </article>
-        <article class="case" data-reveal>
-          <figure class="case-art" aria-hidden="true">
-            <svg viewBox="0 0 480 185">
-              <g fill="none" stroke="#6a8995"><path d="M58 128h360M58 53h360M58 90h360" opacity=".45"/><path d="M77 126h47l33-55h69l28-11h132m-229 11 42 53h88l25-37h74" stroke-width="2"/></g>
-              <path d="M77 126h47l33-55h69l28-11h74m-129 64h88l25-37h37" fill="none" stroke="#aec9dc" stroke-width="3"/>
-              <g fill="#c2b8d5"><circle cx="157" cy="71" r="6"/><circle cx="254" cy="60" r="6"/><circle cx="199" cy="124" r="6"/><circle cx="312" cy="87" r="6"/></g>
-            </svg>
-          </figure>
-          <div class="case-copy">
-            <div class="case-head"><span class="case-id">Caso 002</span><span class="status">En desarrollo</span></div>
-            <h3>AI Workflow Lab</h3>
-            <p>Experimentos con Python y asistentes de IA para automatizar tareas y documentar los resultados.</p>
-            <p class="stack">Python · IA · Automatización</p>
-          </div>
-        </article>
-        <article class="case" data-reveal>
-          <figure class="case-art" aria-hidden="true">
-            <svg viewBox="0 0 480 185">
-              <g transform="rotate(-7 240 93)">
-                <rect x="82" y="39" width="316" height="107" rx="4" fill="#17242a" stroke="#8ba5ae"/>
-                <path d="M94 48h291M94 136h291" stroke="#a0b9c1" stroke-width="4" stroke-dasharray="8 8"/>
-                <path d="M98 60h88v64H98zm98 0h88v64h-88zm98 0h88v64h-88z" fill="#394f57"/>
-                <path d="m106 113 26-32 25 24 17-10v18zm199 0 30-36 32 36z" fill="#74909a"/>
-                <path d="M222 97q1-21 18-21t18 21m-31-2q-6 19-16 11m22-10q-2 15-9 18m27-19q6 19 16 11m-22-10q2 15 9 18" fill="none" stroke="#c8e4eb" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="235" cy="87" r="2" fill="#c8e4eb"/><circle cx="245" cy="87" r="2" fill="#c8e4eb"/>
-              </g>
-            </svg>
-          </figure>
-          <div class="case-copy">
-            <div class="case-head"><span class="case-id">Caso 003</span><span class="status">En desarrollo</span></div>
-            <h3>Pulpeando la Historia</h3>
-            <p>Un pulpo, humor absurdo y aventuras históricas. Un experimento de creación de vídeos mediante código e IA.</p>
-            <p class="stack">Python · FFmpeg · IA</p>
-          </div>
-        </article>
-      </div>
+      <a class="training-fallback" id="formacion-alternativa" href="data/formacion.json" hidden>Consultar el listado de formación en JSON</a>
+      <noscript><p class="training-message"><a href="data/formacion.json">Consultar el listado de formación en JSON</a></p></noscript>
     </div>
   </section>
 
@@ -395,7 +357,7 @@
       <div data-reveal>
         <p class="eyebrow">Laboratorio personal</p>
         <h2 id="nombre-lab">La Autopsia del Dato</h2>
-        <p>Aquí descompongo ideas en pruebas pequeñas. Exploro Python, automatización e inteligencia artificial, y documento lo que observo para decidir qué probar después.</p>
+        <p>Mi entorno personal para desarrollar, experimentar y documentar proyectos de datos, automatización e inteligencia artificial.</p>
       </div>
       <figure class="lab-art" data-reveal>
         <svg viewBox="0 0 620 390" role="img" aria-labelledby="lab-visual">
@@ -430,8 +392,79 @@
     </div>
   </section>
 
+  <section class="section files" id="proyectos" aria-labelledby="expedientes">
+    <div class="wrap">
+      <h2 id="expedientes" data-reveal>Expedientes abiertos</h2>
+      <p class="section-intro">Proyectos personales de calidad de datos, automatización y creación audiovisual.</p>
+      <div class="cases">
+        <article class="case case--featured" data-reveal>
+          <figure class="case-art" aria-hidden="true">
+            <svg viewBox="0 0 480 185">
+              <g transform="rotate(-7 240 93)">
+                <rect x="82" y="39" width="316" height="107" rx="4" fill="#17242a" stroke="#8ba5ae"/>
+                <path d="M94 48h291M94 136h291" stroke="#a0b9c1" stroke-width="4" stroke-dasharray="8 8"/>
+                <path d="M98 60h88v64H98zm98 0h88v64h-88zm98 0h88v64h-88z" fill="#394f57"/>
+                <path d="m106 113 26-32 25 24 17-10v18zm199 0 30-36 32 36z" fill="#74909a"/>
+                <path d="M227 78v28l25-14Z" fill="#c8e4eb"/>
+              </g>
+            </svg>
+          </figure>
+          <div class="case-copy">
+            <div class="case-head"><span class="case-id">Caso 003</span><span class="case-status">Prototipo funcional</span></div>
+            <h3>Video Automation Engine</h3>
+            <p class="case-description">Motor audiovisual con escenas 2D, subtítulos y ensamblaje de narración por separado. Exporta a MP4, con verificación mediante FFmpeg.</p>
+            <ul class="case-tags" role="list" aria-label="Tecnologías"><li>Python</li><li>JavaScript</li><li>Node.js</li><li>FFmpeg</li></ul>
+            <a href="proyectos/video-automation-engine.html">Ver expediente técnico</a>
+          </div>
+        </article>
+        <article class="case" data-reveal>
+          <figure class="case-art" aria-hidden="true">
+            <svg viewBox="0 0 480 220">
+              <path d="M40 55h400v110H40Z" fill="none" stroke="#4a616a"/>
+              <g fill="#567783" stroke="#9cc6d0">
+                <path d="m238 44 128 48-122 50-128-48Z"/>
+                <path d="m238 63 128 48-122 50-128-48Z" fill="#334c56"/>
+                <path d="m238 84 128 48-122 50-128-48Z" fill="#273c44"/>
+              </g>
+              <g stroke="#82aab5" opacity=".7"><path d="m148 123 127 46m-95-59 127 46m-96-59 127 46m-190 2 122-49m-90 60 121-49m-89 60 121-49"/></g>
+              <path d="m239 108 33 12-31 13-33-12Z" fill="#b4dbe4"/>
+              <path d="M241 121v-42h56m-55 53v38h-49" fill="none" stroke="#e0f4f5" stroke-dasharray="3 4"/>
+            </svg>
+          </figure>
+          <div class="case-copy">
+            <div class="case-head"><span class="case-id">Caso 001</span><span class="case-status">Planificado</span></div>
+            <h3>The Walking Data</h3>
+            <p class="case-description">Motor SQL previsto para validar la calidad de datos y detectar anomalías e inconsistencias.</p>
+            <ul class="case-tags" role="list" aria-label="Tecnologías"><li>SQL</li><li>Oracle</li></ul>
+          </div>
+        </article>
+        <article class="case" data-reveal>
+          <figure class="case-art" aria-hidden="true">
+            <svg viewBox="0 0 480 185">
+              <g fill="none" stroke="#6a8995"><path d="M58 128h360M58 53h360M58 90h360" opacity=".45"/><path d="M77 126h47l33-55h69l28-11h132m-229 11 42 53h88l25-37h74" stroke-width="2"/></g>
+              <path d="M77 126h47l33-55h69l28-11h74m-129 64h88l25-37h37" fill="none" stroke="#aec9dc" stroke-width="3"/>
+              <g fill="#c2b8d5"><circle cx="157" cy="71" r="6"/><circle cx="254" cy="60" r="6"/><circle cx="199" cy="124" r="6"/><circle cx="312" cy="87" r="6"/></g>
+            </svg>
+          </figure>
+          <div class="case-copy">
+            <div class="case-head"><span class="case-id">Caso 002</span><span class="case-status">Exploración</span></div>
+            <h3>AI Workflow Lab</h3>
+            <p class="case-description">Experimentos personales de automatización, programación e inteligencia artificial.</p>
+            <ul class="case-tags" role="list" aria-label="Tecnologías"><li>Python</li><li>IA</li><li>Automatización</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="contacto" aria-labelledby="contact-title">
-    <div class="wrap contact"><h2 id="contact-title">Encuéntrame en GitHub</h2><a class="button primary" href="https://github.com/JavierMoreno-code">Ver perfil de GitHub</a></div>
+    <div class="wrap contact">
+      <div>
+        <p class="eyebrow">Contacto profesional</p>
+        <h2 id="contact-title">Hablemos de datos</h2>
+      </div>
+      <div class="contact-links"><a class="button primary" href="https://github.com/JavierMoreno-code">Ver perfil de GitHub</a></div>
+    </div>
   </section>
 </main>
 <footer><div class="wrap">JM · La Autopsia del Dato</div></footer>
@@ -504,6 +537,7 @@
     const status = document.getElementById('formacion-estado');
     const cards = document.getElementById('formacion-fichas');
     const icon = document.getElementById('formacion-icono');
+    const fallback = document.getElementById('formacion-alternativa');
     status.textContent = 'Cargando la formación…';
 
     try {
@@ -539,7 +573,8 @@
       status.textContent = content.childElementCount ? '' : 'Todavía no hay fichas de formación.';
       cards.replaceChildren(content);
     } catch {
-      status.textContent = 'No se pudo cargar la formación. Prueba a recargar la página.';
+      status.textContent = 'No se pudieron cargar las fichas de formación.';
+      fallback.hidden = false;
     }
   }
 
