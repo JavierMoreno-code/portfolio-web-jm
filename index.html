@@ -72,15 +72,124 @@
     .room { margin-inline-end: calc(-1 * min(9%, max(clamp(18px, 4.5vw, 59px), (100vw - 1260px) / 2))); }
   }
 
-  .profile { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(27px, 7vw, 105px); align-items: start; }
-  .profile h2 { margin-bottom: 19px; }
-  .profile p { color: var(--muted); max-width: 56ch; }
-  .profile p + p { margin-top: 13px; }
-  .tools { padding: 18px 22px; border-top: 1px solid #78919c; background: linear-gradient(135deg, #263139, #171e24); }
-  .tools h3 { margin-bottom: 12px; }
-  .tools dl div { display: grid; grid-template-columns: minmax(65px, .45fr) 1fr; gap: 10px; padding-block: 8px; border-top: 1px solid var(--line); }
-  .tools dt { color: var(--blue); font-weight: 700; }
-  .tools dd { color: var(--muted); }
+  .profile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(22px, 4vw, 52px);
+    align-items: start;
+  }
+  .profile-sheet {
+    padding: clamp(22px, 4vw, 44px);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--steel);
+    background: linear-gradient(125deg, #25323b, #19232a 75%);
+  }
+  .profile h2 { margin-block: 10px 24px; }
+  .profile-lead {
+    max-width: 25ch;
+    font-size: clamp(1.45rem, 2.5vw, 2.25rem);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -.035em;
+  }
+  .profile-learning { border-top: 1px dashed var(--steel); margin-top: 24px; padding-top: 16px; }
+  .profile-learning strong { display: block; margin-bottom: 4px; font-size: 1rem; }
+  .profile-learning p, .tool-card p { color: var(--muted); }
+  .tools h3 { margin-block: 0 16px; }
+  .tool-list { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+  .tool-card {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 8px 14px;
+    align-items: start;
+    padding: clamp(14px, 2.2vw, 22px);
+    border: 1px solid var(--line);
+    background: #1a242b;
+  }
+  .tool-card h4 { margin: 0 0 4px; font-size: 1.125rem; line-height: 1.3; }
+  .tool-icon { width: 42px; height: 42px; padding: 8px; border: 1px solid var(--steel); color: var(--blue); }
+
+  .training {
+    border-top: 1px solid var(--line);
+    background: radial-gradient(ellipse at 85% 4%, #202e36, transparent 52%), var(--graphite);
+  }
+  .training-header {
+    position: relative;
+    padding-block: 20px 30px;
+    margin-bottom: clamp(26px, 4vw, 48px);
+    border-block: 1px solid var(--line);
+  }
+  .training-header::before {
+    content: "";
+    position: absolute;
+    inset: -1px auto auto 0;
+    width: 76px;
+    border-top: 2px solid var(--steel);
+  }
+  .training h2 { margin-block: 10px 12px; }
+  .training-description { max-width: 57ch; color: var(--muted); font-size: 1.0625rem; }
+  .training-group + .training-group { margin-top: clamp(30px, 5vw, 60px); }
+  .training-group h3 {
+    margin-bottom: 17px;
+    font-size: clamp(1.45rem, 2.45vw, 2rem);
+  }
+  .training-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .training-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    gap: 12px;
+    padding: clamp(18px, 2.6vw, 30px);
+    border: 1px solid var(--line);
+    background: #1a242b;
+    overflow-wrap: anywhere;
+    transition: background .22s, border-color .22s;
+  }
+  .training-card-header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; width: 100%; }
+  .training-ref { color: var(--muted); font: .875rem/1.5 var(--mono); letter-spacing: .045em; }
+  .training-category { color: var(--blue); font-size: .9375rem; }
+  .training-card h4 { margin: 0; font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.25; letter-spacing: -.025em; }
+  .training-card-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; width: 100%; margin-top: auto; padding-top: 9px; border-top: 1px solid var(--line); }
+  .training-platform { color: var(--muted); }
+  .training-status { border: 1px solid var(--steel); padding: 2px 9px; color: var(--white); font-size: .875rem; }
+  .training-card a { align-self: flex-start; color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
+  .training-card:focus-within { border-color: var(--blue); }
+  .training-group--academica .training-card {
+    min-height: 12rem;
+    border-top: 2px solid var(--steel);
+    background: linear-gradient(125deg, #25323b, #19232a 75%);
+  }
+  .training-group--academica h4 { font-size: clamp(1.4rem, 2.25vw, 2rem); }
+  .training-icon { flex: 0 0 28px; width: 28px; height: 28px; margin-left: auto; color: var(--muted); }
+  .training-group--en-curso .training-card { border-style: dashed; background: #181f25; }
+  .training-group--en-curso .training-status { color: var(--blue); }
+  @media (hover: hover) and (pointer: fine) {
+    .training-card:hover { border-color: var(--steel); background-color: #222f38; }
+  }
+  @media (min-width: 640px) {
+    .training-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 640px) and (max-width: 1050px) {
+    .training-group--completado .training-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .training-group--completado .training-card { grid-column: span 2; }
+    .training-group--completado .training-card:last-child:nth-child(odd) { grid-column: 2 / span 2; }
+  }
+  @media (min-width: 1051px) {
+    .training-group--completado .training-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .training-group--completado .training-card { grid-column: span 2; }
+    .training-group--completado .training-card:nth-child(3n + 1):nth-last-child(2),
+    .training-group--completado .training-card:nth-child(3n + 1):nth-last-child(2) + .training-card { grid-column: span 3; }
+  }
+  .training-message { color: var(--muted); }
 
   .files { color-scheme: light; background: var(--paper); color: var(--ink); }
   .section-intro { margin-block: 10px 31px; color: #40545e; }
@@ -137,7 +246,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="#inicio" aria-label="JM, inicio"><span class="brand-mark" aria-hidden="true">JM</span><span class="brand-name">La Autopsia del Dato</span></a>
     <nav class="nav" aria-label="Navegación principal">
-      <a href="#sobre-mi">Sobre mí</a><a href="#tecnologias">Tecnologías</a><a href="#proyectos">Expedientes</a><a href="#laboratorio">Laboratorio</a><a href="#contacto">Contacto</a>
+      <a href="#sobre-mi">Sobre mí</a><a href="#tecnologias">Tecnologías</a><a href="#formacion">Formación</a><a href="#proyectos">Expedientes</a><a href="#laboratorio">Laboratorio</a><a href="#contacto">Contacto</a>
     </nav>
   </div>
 </header>
@@ -158,14 +267,61 @@
   </section>
 
   <section class="section wrap profile" id="sobre-mi" aria-labelledby="perfil">
-    <div data-reveal>
-      <h2 id="perfil">Sobre mí</h2>
-      <p>Trabajo en el desarrollo y mantenimiento de procesos de datos para reporting regulatorio bancario. Uso SQL y Oracle para consultar y transformar datos, y Oracle Data Integrator para integrar la información que alimenta los informes.</p>
-      <p>Estoy aprendiendo Python y explorando la automatización y la inteligencia artificial en el desarrollo de software.</p>
+    <div class="profile-sheet" data-reveal>
+      <header>
+        <p class="eyebrow">Ficha profesional</p>
+        <h2 id="perfil">Sobre mí</h2>
+      </header>
+      <p class="profile-lead">Desarrollo y mantengo procesos de datos para reporting regulatorio bancario.</p>
+      <div class="profile-learning">
+        <strong>Aprendizaje y proyectos personales</strong>
+        <p>Aprendo Python y exploro la automatización y la inteligencia artificial en proyectos propios.</p>
+      </div>
     </div>
     <div class="tools" id="tecnologias" data-reveal>
       <h3>Herramientas de análisis</h3>
-      <dl><div><dt>SQL</dt><dd>Consulta y transformación</dd></div><div><dt>Oracle</dt><dd>Bases de datos</dd></div><div><dt>ODI</dt><dd>Integración de datos</dd></div></dl>
+      <ul class="tool-list" role="list">
+        <li class="tool-card">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <ellipse cx="12" cy="5" rx="8" ry="3"/>
+            <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+          </svg>
+          <div><h4>SQL y Oracle</h4><p>Consultas, transformación y validación de información.</p></div>
+        </li>
+        <li class="tool-card">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="6" height="6" rx="1"/><rect x="16" y="15" width="6" height="6" rx="1"/>
+            <path d="M8 6h7a4 4 0 0 1 4 4v5M5 9v9h11"/>
+          </svg>
+          <div><h4>Oracle Data Integrator (ODI)</h4><p>Integración y mantenimiento de procesos de datos.</p></div>
+        </li>
+        <li class="tool-card">
+          <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2"/>
+            <path d="m8 9 2 2 5-5m-7 9 2 2 5-5"/>
+          </svg>
+          <div><h4>Calidad de datos</h4><p>Controles de consistencia y validaciones de datos.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section training" id="formacion" aria-labelledby="formacion-titulo">
+    <div class="wrap">
+      <header class="training-header">
+        <p class="eyebrow">Archivo académico</p>
+        <h2 id="formacion-titulo">Formación y aprendizaje continuo</h2>
+        <p class="training-description">Mi formación en desarrollo y sistemas, y los cursos con los que amplío esas bases.</p>
+      </header>
+      <p class="training-message" id="formacion-estado" role="status"></p>
+      <div id="formacion-fichas"></div>
+      <template id="formacion-icono">
+        <svg class="training-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 4h13l5 5v19H7zM20 4v6h5M11 14h10m-10 5h10m-10 5h6"/>
+          <path d="M3 9V3h6m20 20v6h-6" opacity=".55"/>
+        </svg>
+      </template>
+      <noscript><p class="training-message">Activa JavaScript para consultar las fichas de formación.</p></noscript>
     </div>
   </section>
 
@@ -291,6 +447,103 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('[data-reveal]').forEach((element) => reveal.observe(element));
   }
+
+  const trainingGroups = [
+    ['academica', 'Formación académica', ''],
+    ['completado', 'Cursos completados', 'Completado'],
+    ['en-curso', 'Cursos en curso', 'En curso']
+  ];
+
+  function certificateUrl(value) {
+    if (typeof value !== 'string' || !/^https?:\/\//i.test(value)) return null;
+    try {
+      const url = new URL(value);
+      return url.hostname ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function trainingText(tag, className, value) {
+    const element = document.createElement(tag);
+    element.className = className;
+    element.textContent = value;
+    return element;
+  }
+
+  function trainingCard(entry, number, stateLabel, icon) {
+    const item = document.createElement('li');
+    item.className = 'training-card';
+    const header = document.createElement('div');
+    header.className = 'training-card-header';
+    header.append(trainingText('span', 'training-ref', 'Exp. ' + String(number).padStart(3, '0')));
+    if (entry.categoria) header.append(trainingText('span', 'training-category', entry.categoria));
+    if (!stateLabel) header.append(icon.content.cloneNode(true));
+    item.append(header, trainingText('h4', 'training-title', entry.titulo));
+
+    if (stateLabel || entry.plataforma) {
+      const footer = document.createElement('div');
+      footer.className = 'training-card-footer';
+      if (entry.plataforma) footer.append(trainingText('span', 'training-platform', entry.plataforma));
+      if (stateLabel) footer.append(trainingText('span', 'training-status', stateLabel));
+      item.append(footer);
+    }
+
+    const url = certificateUrl(entry.certificado);
+    if (url) {
+      const link = document.createElement('a');
+      link.href = url;
+      link.textContent = 'Ver certificado';
+      link.setAttribute('aria-label', 'Ver certificado de ' + entry.titulo);
+      item.append(link);
+    }
+    return item;
+  }
+
+  async function loadTraining() {
+    const status = document.getElementById('formacion-estado');
+    const cards = document.getElementById('formacion-fichas');
+    const icon = document.getElementById('formacion-icono');
+    status.textContent = 'Cargando la formación…';
+
+    try {
+      const response = await fetch('./data/formacion.json');
+      if (!response.ok) throw new Error('Error al cargar los datos de formación');
+      const entries = await response.json();
+      if (!Array.isArray(entries)) throw new TypeError('Formato de formación no válido');
+
+      const content = document.createDocumentFragment();
+      let number = 1;
+      for (const [state, label, stateLabel] of trainingGroups) {
+        const groupEntries = entries.filter((entry) =>
+          entry?.estado === state && typeof entry.titulo === 'string' && entry.titulo.trim()
+        );
+        if (!groupEntries.length) continue;
+
+        const group = document.createElement('div');
+        group.className = 'training-group training-group--' + state;
+        const heading = document.createElement('h3');
+        heading.textContent = label;
+        const list = document.createElement('ul');
+        list.className = 'training-list';
+        list.setAttribute('role', 'list');
+
+        for (const entry of groupEntries) {
+          list.append(trainingCard(entry, number, stateLabel, icon));
+          number += 1;
+        }
+        group.append(heading, list);
+        content.append(group);
+      }
+
+      status.textContent = content.childElementCount ? '' : 'Todavía no hay fichas de formación.';
+      cards.replaceChildren(content);
+    } catch {
+      status.textContent = 'No se pudo cargar la formación. Prueba a recargar la página.';
+    }
+  }
+
+  loadTraining();
 </script>
 </body>
 </html>

@@ -1,0 +1,11 @@
+[
+  { "titulo": "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)", "estado": "academica", "categoria": "FP · Grado superior" },
+  { "titulo": "Técnico en Sistemas Microinformáticos y Redes (SMR)", "estado": "academica", "categoria": "FP · Grado medio" },
+  { "titulo": "SQL. Curso completo de SQL.", "estado": "completado", "categoria": "Bases de datos", "plataforma": "Udemy" },
+  { "titulo": "Aprende Oracle SQL desde cero", "estado": "completado", "categoria": "Bases de datos", "plataforma": "Udemy" },
+  { "titulo": "MongoDB — The Complete Developer's Guide", "estado": "completado", "categoria": "Bases de datos", "plataforma": "Udemy" },
+  { "titulo": "Swagger: Gestión de nuestras APIs", "estado": "completado", "categoria": "Documentación de APIs", "plataforma": "Udemy" },
+  { "titulo": "IA para multiplicar la productividad y Microsoft Office", "estado": "completado", "categoria": "IA y productividad", "plataforma": "Udemy" },
+  { "titulo": "Curso completo de Python", "estado": "en-curso", "categoria": "Programación" },
+  { "titulo": "Excel & Copilot", "estado": "en-curso", "categoria": "Ofimática e IA" }
+]
